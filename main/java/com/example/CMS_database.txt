@@ -1,0 +1,108 @@
+CREATE TABLE `appointment` (
+  `appointment_id` int(11) NOT NULL AUTO_INCREMENT,
+  `patient_id` int(11) NOT NULL,
+  `appointment_date` date NOT NULL,
+  `appointment_time` time NOT NULL,
+  `doctor_id` int(11) NOT NULL,
+  PRIMARY KEY (`appointment_id`),
+  KEY `patient_id` (`patient_id`),
+  CONSTRAINT `appointment_ibfk_1` FOREIGN KEY (`patient_id`) REFERENCES `patients` (`id`) ON DELETE CASCADE
+) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+CREATE TABLE `income` (
+  `payment_id` int(11) NOT NULL AUTO_INCREMENT,
+  `description` varchar(45) DEFAULT NULL,
+  `ammount` double DEFAULT NULL,
+  `doctor_id` int(11) DEFAULT NULL,
+  `source` varchar(10) DEFAULT 'income',
+  PRIMARY KEY (`payment_id`)
+) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+CREATE TABLE `patientreports` (
+  `report_id` int(11) NOT NULL AUTO_INCREMENT,
+  `patient_id` varchar(50) DEFAULT NULL,
+  `visit_id` int(11),
+  `symptoms` text,
+  `diagnosis` text,
+  `treatment_plan` text,
+  `test_name` varchar(255) DEFAULT NULL,
+  `test_result` longblob,
+  `age_category` enum('Child','Teen','Adult','Senior') DEFAULT NULL,
+  `payment` double DEFAULT NULL,
+  `doctor_id` int(11) NOT NULL,
+  PRIMARY KEY (`report_id`)
+) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+CREATE TABLE `patients` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `first_name` varchar(100) NOT NULL,
+  `last_name` varchar(100) NOT NULL,
+  `dob` date NOT NULL,
+  `phone` varchar(20) DEFAULT NULL,
+  `email` varchar(100) DEFAULT NULL,
+  `address` varchar(255) DEFAULT NULL,
+  `blood_type` enum('A+','A-','B+','B-','AB+','AB-','O+','O-') DEFAULT NULL,
+  `gender` enum('Male','Female') DEFAULT NULL,
+  `allergies` text,
+  `medications` text,
+  `conditions` text,
+  `immunizations` text,
+  `emergency_contact` varchar(100) DEFAULT NULL,
+  `visit_reason` text,
+  `doctor_id` int(11) NOT NULL DEFAULT '0',
+  `HepatitisB` tinyint(1) DEFAULT '0',
+  `Penta_2Months` tinyint(1) DEFAULT '0',
+  `PolioIM_2Months` tinyint(1) DEFAULT '0',
+  `Rota_2Months` tinyint(1) DEFAULT '0',
+  `Prevnar_2Months` tinyint(1) DEFAULT '0',
+  `Penta_4Months` tinyint(1) DEFAULT '0',
+  `PolioOral_4Months` tinyint(1) DEFAULT '0',
+  `Rota_4Months` tinyint(1) DEFAULT '0',
+  `Prevnar_4Months` tinyint(1) DEFAULT '0',
+  `Penta_6Months` tinyint(1) DEFAULT '0',
+  `PolioOral_6Months` tinyint(1) DEFAULT '0',
+  `Rota_6Months` tinyint(1) DEFAULT '0',
+  `Prevnar_6Months` tinyint(1) DEFAULT '0',
+  `Measle_9Months` tinyint(1) DEFAULT '0',
+  `MMR_1Year` tinyint(1) DEFAULT '0',
+  `Varicella_1Year` tinyint(1) DEFAULT '0',
+  `HepatitisA_1Year` tinyint(1) DEFAULT '0',
+  `Prevnar_1Year` tinyint(1) DEFAULT '0',
+  `Penta_1Year6Months` tinyint(1) DEFAULT '0',
+  `Menectra_2Years` tinyint(1) DEFAULT '0',
+  `Penta_4Years` tinyint(1) DEFAULT '0',
+  `PolioOral_4Years` tinyint(1) DEFAULT '0',
+  `MMR_4Years` tinyint(1) DEFAULT '0',
+  `Varicella_4Years` tinyint(1) DEFAULT '0',
+  `HPV` tinyint(1) DEFAULT '0',
+  `Tdap` tinyint(1) DEFAULT '0',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=23 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+CREATE TABLE `payment` (
+  `payment_id` int(11) NOT NULL AUTO_INCREMENT,
+  `description` varchar(45) DEFAULT NULL,
+  `ammount` double DEFAULT NULL,
+  `doctor_id` int(11) DEFAULT NULL,
+  `source` varchar(10) DEFAULT 'payment',
+  PRIMARY KEY (`payment_id`)
+) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+CREATE TABLE `users` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `username` text NOT NULL,
+  `password` text NOT NULL,
+  `isDoctor` tinyint(1) NOT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+CREATE TABLE `visit` (
+  `visit_id` int(11) NOT NULL AUTO_INCREMENT,
+  `visit_date` date NOT NULL,
+  `visit_time` time NOT NULL,
+  `patient_id` int(11) DEFAULT NULL,
+  `doctor_id` int(11) NOT NULL,
+  `appointment_id` int(11) DEFAULT NULL,
+  PRIMARY KEY (`visit_id`)
+) ENGINE=InnoDB AUTO_INCREMENT=8 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
